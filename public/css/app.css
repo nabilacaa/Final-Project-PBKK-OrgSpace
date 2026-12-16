@@ -1,0 +1,15 @@
+:root { --brand: #3730a3; --brand-dark: #312e81; }
+body { background: #f4f5fb; }
+.bg-brand { background: linear-gradient(180deg, var(--brand), var(--brand-dark)); }
+.sidebar .nav-link { border-radius: .5rem; opacity: .85; }
+.sidebar .nav-link:hover { background: rgba(255,255,255,.12); opacity: 1; }
+.sidebar .nav-link.active { background: rgba(255,255,255,.2); opacity: 1; font-weight: 600; }
+@media (min-width: 992px) {
+    .sidebar { width: 250px; min-height: 100vh; position: sticky; top: 0; flex-shrink: 0; }
+}
+.min-vw-0 { min-width: 0; }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.06); border-radius: .75rem; }
+.stat-icon { width: 48px; height: 48px; border-radius: .75rem; display: grid; place-items: center; font-size: 1.4rem; }
+.table th { font-size: .8rem; text-transform: uppercase; color: #6b7280; font-weight: 600; white-space: nowrap; }
+.table td { vertical-align: middle; }
+.login-bg { min-height: 100vh; background: linear-gradient(135deg, #3730a3, #6d28d9); }
