@@ -19,6 +19,11 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
 
+# Railway meneruskan request HTTPS ke container lewat HTTP. Header X-Forwarded-Proto
+# dipakai untuk menandai request sebagai HTTPS supaya cookie secure bisa dikirim.
+RUN echo 'SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on' > /etc/apache2/conf-available/proxy-https.conf \
+    && a2enconf proxy-https
+
 WORKDIR /var/www/html
 COPY . .
 COPY --from=vendor /app/vendor ./vendor
